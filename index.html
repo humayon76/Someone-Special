@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Emotion | Humayon</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@300;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff2d55; --bg: #050002; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: var(--bg);
+            height: 100vh; width: 100vw; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Noto Serif Bengali', serif;
+        }
+
+        #bg-glow {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at 50% 50%, #1a0008 0%, #050002 100%);
+            z-index: 1;
+        }
+
+        .viewport {
+            position: relative; width: 90%; max-width: 800px;
+            text-align: center; z-index: 10;
+        }
+
+        #opening {
+            position: fixed; inset: 0; background: #000; z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .start-btn {
+            background: none; border: 1px solid rgba(255, 45, 85, 0.4); color: var(--accent);
+            padding: 12px 40px; border-radius: 2px; font-size: 1rem;
+            cursor: pointer; letter-spacing: 5px; text-transform: uppercase;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .start-btn:hover { border-color: var(--accent); letter-spacing: 8px; box-shadow: 0 0 30px rgba(255, 45, 85, 0.2); }
+
+        .line {
+            position: absolute; width: 100%; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0; visibility: hidden;
+            font-size: 1.8rem; line-height: 1.8; color: #fff;
+            filter: blur(15px); letter-spacing: 1px;
+        }
+
+        .highlight { color: var(--accent); font-weight: 700; }
+
+        /* --- Humayon Name Effect --- */
+        .footer {
+            position: fixed; bottom: 35px; left: 50%; transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive; 
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.4rem; z-index: 50; 
+            letter-spacing: 4px;
+            animation: nameGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes nameGlow {
+            0%, 100% { color: rgba(255, 255, 255, 0.3); text-shadow: 0 0 0px var(--accent); }
+            50% { color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+        }
+
+        .floating-heart {
+            position: fixed; pointer-events: none; color: var(--accent);
+            z-index: 5; opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-glow"></div>
+
+    <div id="opening">
+        <button class="start-btn" onclick="beginStory()">Enter</button>
+    </div>
+
+    <div class="viewport" id="story-container">
+        <div class="line">হয়তো আপনি এই বিষয়টা <br><span class="highlight">কখনোই বুঝতে পারবেন না।</span></div>
+        <div class="line">কিন্তু আমি আপনাকে সত্যি <br><span class="highlight">হৃদয় থেকে ভালোবেসেছি।</span></div>
+        <div class="line">পৃথিবীতে যদি আপনাকে কিছু <br>দেওয়ার সুযোগ আমি পাই...</div>
+        <div class="line">তবে সবার আগে আমি <br><span class="highlight">আপনাকে আমার চোখ দিব!</span></div>
+        <div class="line">যে চোখ দিয়ে আপনি <br>দেখতে পারবেন...</div>
+        <div class="line">যে আপনি আমার জন্য কি!</div>
+        <div class="line">এবং আমি আপনাকে <br>কতটা ভালোবেসেছি।</div>
+        <div class="line">এবং আমি...</div>
+        <div class="line">আপনাকে ভালোবাসতাম</div>
+        <div class="line">ভালোবাসি</div>
+        <div class="line">এবং <span class="highlight">ভালোবেসে যাবো!</span></div>
+        <div class="line" style="font-family:'Dancing Script'; font-size: 4rem;">Always</div>
+        <div class="line" style="font-family:'Dancing Script'; font-size: 5rem; color: var(--accent);">Forever ❤️</div>
+    </div>
+
+    <div class="footer">Humayon</div>
+
+    <script>
+        function beginStory() {
+            gsap.to("#opening", {
+                duration: 2, opacity: 0, ease: "power4.inOut", 
+                onComplete: () => {
+                    document.getElementById('opening').style.display = "none";
+                    startSmoothAnimation();
+                }
+            });
+        }
+
+        async function startSmoothAnimation() {
+            const lines = document.querySelectorAll('.line');
+            const tl = gsap.timeline();
+
+            lines.forEach((line, index) => {
+                tl.to(line, {
+                    visibility: 'visible',
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    y: -30,
+                    scale: 1.05,
+                    duration: 3,
+                    ease: "power3.out"
+                })
+                .to(line, {
+                    opacity: 0,
+                    filter: "blur(20px)",
+                    y: -60,
+                    scale: 1.1,
+                    duration: 2,
+                    ease: "power3.in",
+                    delay: 2.2 
+                });
+            });
+
+            tl.add(() => {
+                startHeartRain();
+            });
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'floating-heart';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '110vh';
+                heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+                document.body.appendChild(heart);
+
+                gsap.to(heart, {
+                    y: '-120vh',
+                    x: (Math.random() - 0.5) * 150,
+                    rotation: Math.random() * 360,
+                    duration: Math.random() * 5 + 5,
+                    ease: "none",
+                    opacity: 0,
+                    onComplete: () => heart.remove()
+                });
+            }, 150);
+        }
+    </script>
+</body>
+</html>
